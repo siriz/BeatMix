@@ -1,0 +1,14 @@
+# Personal pattern exports (Export > JSON)
+*.beatmix.json
+
+# Third-party material that is not redistributable: drum samples (the app falls back to
+# its synth voices; see drum-assets/README.md) and design/sound references
+drum-assets/*
+!drum-assets/README.md
+.vscode/references/
+
+# Tooling
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

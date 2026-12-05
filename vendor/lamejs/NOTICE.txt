@@ -1,0 +1,3 @@
+lamejs 1.2.1 (https://github.com/zhuker/lamejs) - JavaScript port of LAME (lame.sourceforge.net)
+License: LGPL (see LICENSE). Used unmodified, loaded as a separate script only when the user
+chooses MP3 export. BeatMix itself does not include or modify LAME source code.

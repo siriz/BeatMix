@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeatMix</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <a class="logo" href="#" aria-label="BeatMix">
+        <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="7" cy="7" r="4" /><circle cx="17" cy="7" r="4" />
+          <circle cx="7" cy="17" r="4" /><circle cx="17" cy="17" r="4" />
+        </svg>
+        <span class="logo__word">BeatMix</span>
+      </a>
+
+      <div class="pattern-nav">
+        <button class="btn btn--icon" id="prevPattern" data-i18n-title="nav.prevTitle" data-i18n-aria="nav.prev">
+          <svg viewBox="0 0 20 20"><path d="M12.5 4 7 10l5.5 6" /></svg>
+        </button>
+        <button class="btn btn--icon" id="nextPattern" data-i18n-title="nav.next" data-i18n-aria="nav.next">
+          <svg viewBox="0 0 20 20"><path d="m7.5 4 5.5 6-5.5 6" /></svg>
+        </button>
+        <h1 class="pattern-title" id="patternTitle" data-i18n-title="nav.renameTitle">Untitled</h1>
+        <button class="btn btn--ghost btn--xs" id="saveBtn" data-i18n-title="library.saveBtnTitle">Save</button>
+        <button class="btn btn--icon" id="libraryBtn" data-i18n-title="nav.libraryTitle" data-i18n-aria="nav.library">
+          <svg viewBox="0 0 20 20"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3l2 2h6A1.5 1.5 0 0 1 17 7.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z" /></svg>
+        </button>
+      </div>
+
+      <div class="topbar__right">
+        <button class="btn btn--icon" id="helpBtn" data-i18n-title="kbd.helpBtnTitle" data-i18n-aria="kbd.helpBtnAria">
+          <svg viewBox="0 0 20 20"><rect x="2.5" y="6" width="15" height="9" rx="1.5" /><path d="M5.5 9h1M8.5 9h1M11.5 9h1M14.5 9h1M5.5 12h1M8.5 12h3M14.5 12h1" /></svg>
+        </button>
+        <div class="meter" id="meter" aria-hidden="true">
+          <i class="meter__bar"><b class="meter__fill"></b></i>
+          <i class="meter__bar"><b class="meter__fill"></b></i>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toolbar" data-i18n-aria="toolbar.aria">
+      <div class="toolbar__actions" id="toolbarActions"></div>
+
+      <div class="toolbar__fields">
+        <label class="field" data-i18n-title="meter.sigTitle">
+          <span class="field__label">Sig</span>
+          <select class="field__select" id="sigSelect" data-i18n-aria="meter.sig"></select>
+        </label>
+        <label class="field" data-i18n-title="meter.gridTitle">
+          <span class="field__label">Grid</span>
+          <select class="field__select" id="resSelect" data-i18n-aria="meter.grid"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Swing</span>
+          <input class="field__input" id="swingInput" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" data-i18n-aria="meter.swingAria" />
+          <span class="field__unit">%</span>
+        </label>
+        <label class="field">
+          <span class="field__label">BPM</span>
+          <input class="field__input" id="bpmInput" type="number" min="40" max="240" step="1" value="120" inputmode="numeric" aria-label="BPM" />
+        </label>
+        <button class="btn btn--solid btn--xs" id="tapBtn" data-i18n-title="meter.tapTitle">TAP</button>
+      </div>
+    </nav>
+
+    <section class="knob-strip" id="knobStrip" data-i18n-aria="knobs.aria">
+      <div class="knob-strip__knobs" id="knobs"></div>
+      <button class="btn btn--ghost btn--xs knob-strip__fx" id="trackFxBtn" data-i18n-title="fx.trackBtnTitle">FX <i class="badge" id="trackFxBadge" hidden></i></button>
+
+      <div class="knob-strip__sep"></div>
+
+      <section class="song" data-i18n-aria="song.aria">
+        <div class="song__row">
+          <label class="field field--wide" data-i18n-title="song.lengthTitle">
+            <span class="field__label">Length</span>
+            <input class="field__input" id="songDuration" type="text" value="0:02" inputmode="numeric" data-i18n-aria="song.lengthAria" />
+            <span class="field__meta" id="songBars"></span>
+          </label>
+          <label class="field" data-i18n-title="song.loopTitle">
+            <span class="field__label">Loop</span>
+            <span class="switch">
+              <input type="checkbox" id="songLoop" checked />
+              <span class="switch__track"></span>
+            </span>
+          </label>
+        </div>
+        <div class="song__row">
+          <div class="seg" id="songMode" role="radiogroup" data-i18n-aria="song.modeAria">
+            <button class="seg__btn" data-mode="loop" role="radio">Loop</button>
+            <button class="seg__btn" data-mode="buildup" role="radio">Build-up</button>
+            <button class="seg__btn" data-mode="variation" role="radio">Variation</button>
+            <button class="seg__btn" data-mode="both" role="radio">Both</button>
+          </div>
+          <button class="btn btn--accent btn--xs" id="songGenerate" data-i18n-title="song.generateTitle">Generate</button>
+          <button class="btn btn--icon btn--xs" id="songReroll" data-i18n-title="song.rerollTitle" data-i18n-aria="song.rerollAria">
+            <svg viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="13" height="13" rx="2.5" /><circle cx="7" cy="7" r="1.1" fill="currentColor" /><circle cx="13" cy="7" r="1.1" fill="currentColor" /><circle cx="10" cy="10" r="1.1" fill="currentColor" /><circle cx="7" cy="13" r="1.1" fill="currentColor" /><circle cx="13" cy="13" r="1.1" fill="currentColor" /></svg>
+          </button>
+          <span class="song__hint" id="songHint"></span>
+        </div>
+      </section>
+
+      <div class="song__progress">
+        <span class="song__pos" id="songPos">0:00 / 0:02</span>
+        <div class="song__bar"><i id="songFill"></i></div>
+      </div>
+    </section>
+
+    <div class="layer-bar" id="layerBar" hidden data-i18n-aria="layer.barAria">
+      <span class="layer-bar__label">Layers</span>
+      <div class="layer-bar__chips"></div>
+      <button class="btn btn--ghost btn--xs" id="layerAdd" data-i18n-title="layer.addTitle">+ Layer</button>
+      <button class="btn btn--ghost btn--xs" id="layerFlatten" data-i18n-title="layer.flattenTitle">Flatten</button>
+    </div>
+
+    <main class="grid-wrap">
+      <div class="grid-scroll" id="gridScroll">
+        <div class="ruler" id="ruler" aria-hidden="true">
+          <div class="ruler__spacer"></div>
+          <div class="ruler__track" id="rulerTrack"></div>
+          <div class="ruler__spacer ruler__spacer--right"></div>
+        </div>
+        <div class="grid" id="grid" role="grid" data-i18n-aria="grid.aria"></div>
+        <div class="playhead" id="playhead" hidden></div>
+      </div>
+      <p class="grid__empty" id="gridEmpty" hidden><span data-i18n="grid.empty"></span> · <span data-i18n="grid.emptyKeys"></span> <kbd>?</kbd></p>
+    </main>
+
+    <footer class="footer">
+      <span class="footer__credit">Generated by HWANG, Powered by AI.</span>
+      <button class="btn btn--ghost btn--xs footer__lang" id="langBtn" type="button"></button>
+    </footer>
+
+    <div class="audio-gate" id="audioGate">
+      <div class="audio-gate__card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="4" /><circle cx="17" cy="7" r="4" /><circle cx="7" cy="17" r="4" /><circle cx="17" cy="17" r="4" /></svg>
+        <p data-i18n="gate.text"></p>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toasts" aria-live="polite"></div>
+    <div class="sr-only" id="liveBar" aria-live="polite"></div>
+  </div>
+
+  <button class="edge-tab" id="edgeTab" type="button" aria-controls="drawer" aria-expanded="false" data-i18n-title="fx.masterBtnTitle">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" /><circle cx="8" cy="6" r="1.8" fill="var(--surface-1)" /><circle cx="13" cy="10" r="1.8" fill="var(--surface-1)" /><circle cx="6.5" cy="14" r="1.8" fill="var(--surface-1)" /></svg>
+    <span>Master FX</span>
+    <i class="badge" hidden></i>
+  </button>
+
+  <aside class="drawer" id="drawer" hidden data-i18n-aria="drawer.aria">
+    <header class="drawer__header">
+      <div class="drawer__tabs" role="tablist"></div>
+      <button class="btn btn--icon drawer__close" data-i18n-aria="drawer.closeAria" data-i18n-title="drawer.closeTitle">
+        <svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </header>
+    <div class="drawer__body"></div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
