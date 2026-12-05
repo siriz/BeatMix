@@ -7,6 +7,9 @@ You lay out a drum beat on a grid, stretch it over a timeline measured in second
 BeatMix arrange it into a build-up with fills, shape the sound with effects, and export
 the result as WAV or MP3. It was built for making a beat that fits a video of a given length.
 
+**[Open BeatMix in your browser](https://siriz.github.io/BeatMix/)** — nothing to install.
+A desktop browser at least 768px wide is needed; the first click turns audio on.
+
 ![BeatMix: the step grid on the left, the Master FX panel docked on the right](docs/media/screenshot-main.png)
 
 ## Hear it
@@ -85,17 +88,6 @@ click, and A/B lets you compare two versions.
 
 ![The Presets tab of the right panel](docs/media/screenshot-presets.png)
 
-## Download (Windows)
-
-Get `BeatMix-v<version>-windows-x64.zip` from the
-[latest release](https://github.com/siriz/BeatMix/releases/latest), unzip it and run
-`BeatMix.exe`. Nothing is installed and no internet connection is used. It needs Windows 10
-or 11.
-
-The desktop version is the same web app inside
-[TauriWebview](https://github.com/siriz/tauri_webview), a small WebView2 window with a local
-web server. Window size and port are in `config.ini`; F11 toggles full screen.
-
 ## Run it from source
 
 ES modules, `fetch` and AudioWorklet need an `http://` origin, so serve the folder
@@ -108,6 +100,13 @@ npx --yes serve -l 5173 --no-clipboard .
 Then open <http://localhost:5173>. The first click enables audio.
 
 Developed and tested in Chromium. Firefox and Safari have not been verified.
+
+## Windows desktop package
+
+`node tools/make-desktop.cjs <version>` builds `build/BeatMix-v<version>-windows-x64.zip`:
+the same web app inside [TauriWebview](https://github.com/siriz/tauri_webview), a small
+WebView2 window with a local web server. Unzip it and run `BeatMix.exe`; window size and
+port are in `config.ini`. Windows only.
 
 ## Samples
 
@@ -125,7 +124,7 @@ run them. The specification and design notes are in Korean:
 
 - BeatMix source code: [MIT](LICENSE).
 - The Windows package uses the prebuilt [TauriWebview](https://github.com/siriz/tauri_webview)
-  shell (MIT). `node tools/make-desktop.cjs <version>` rebuilds the package into `build/`.
+  shell (MIT).
 - MP3 export uses [lamejs](https://github.com/zhuker/lamejs) (LGPL), unmodified and loaded
   only when MP3 export is chosen. See [vendor/lamejs/](vendor/lamejs/).
 
