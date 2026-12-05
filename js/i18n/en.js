@@ -151,6 +151,7 @@ export const en = {
   'sample.missingFallback': '{n} sample(s) not found — using synths instead',
   'sample.loadFailedN': '{n} sample(s) failed to load — those tracks use the synth',
   'sample.loadedN': 'Loaded {n} samples',
+  'sample.packMissing': 'No sample pack installed — playing the built-in synth sounds',
 
   // ---- layers
   'layer.barAria': 'Layers',

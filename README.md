@@ -85,7 +85,18 @@ click, and A/B lets you compare two versions.
 
 ![The Presets tab of the right panel](docs/media/screenshot-presets.png)
 
-## Run it
+## Download (Windows)
+
+Get `BeatMix-v<version>-windows-x64.zip` from the
+[latest release](https://github.com/siriz/BeatMix/releases/latest), unzip it and run
+`BeatMix.exe`. Nothing is installed and no internet connection is used. It needs Windows 10
+or 11.
+
+The desktop version is the same web app inside
+[TauriWebview](https://github.com/siriz/tauri_webview), a small WebView2 window with a local
+web server. Window size and port are in `config.ini`; F11 toggles full screen.
+
+## Run it from source
 
 ES modules, `fetch` and AudioWorklet need an `http://` origin, so serve the folder
 instead of opening `index.html` from disk:
@@ -113,6 +124,8 @@ run them. The specification and design notes are in Korean:
 ## Credits and licenses
 
 - BeatMix source code: [MIT](LICENSE).
+- The Windows package uses the prebuilt [TauriWebview](https://github.com/siriz/tauri_webview)
+  shell (MIT). `node tools/make-desktop.cjs <version>` rebuilds the package into `build/`.
 - MP3 export uses [lamejs](https://github.com/zhuker/lamejs) (LGPL), unmodified and loaded
   only when MP3 export is chosen. See [vendor/lamejs/](vendor/lamejs/).
 

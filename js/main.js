@@ -127,6 +127,16 @@ engine.onStop = () => store.set({ playing: false });
 
 const trackFxBadge = document.getElementById('trackFxBadge');
 const failedSamples = new Set();
+// The bundled sample pack (drum-assets/) is optional: public copies ship without it and play the synth voices.
+// When none of it loads that is a normal state, not an error — say so once, calmly, and stay quiet afterwards.
+let samplePackMissing = false;
+const isBundled = (f) => String(f).startsWith('drum-assets/');
+function notePackMissing(failed) {
+  const missing = failed.some(isBundled) && ![...engine.buffers.keys()].some(isBundled);
+  if (missing && !samplePackMissing) toast(t('sample.packMissing'), 'info', 5000);
+  if (missing) samplePackMissing = true;
+  return missing;
+}
 let loadingSamples = false;
 store.subscribe((state) => {
   if (engine.ctx) {
@@ -155,7 +165,9 @@ async function loadMissingSamples(state) {
     const { failed } = await engine.loadSamples(missing, resolveSampleUrl);
     for (const f of failed) { console.warn('sample load failed:', f); failedSamples.add(String(f).split(':')[0]); }
     for (const x of missing) if (!engine.buffers.has(x.sample)) failedSamples.add(x.sample);
-    if (failed.length) toast(t('sample.missingFallback', { n: failed.length }), 'warning');
+    const packMissing = notePackMissing(failed);
+    const reportable = packMissing ? failed.filter((f) => !isBundled(f)) : failed;
+    if (reportable.length) toast(t('sample.missingFallback', { n: reportable.length }), 'warning');
   } finally {
     loadingSamples = false;
   }
@@ -180,7 +192,8 @@ async function loadSamples() {
   const { loaded, failed } = await engine.loadSamples(tracks, resolveSampleUrl);
   for (const f of failed) console.warn('sample load failed:', f);
   for (const x of tracks) if (x.sample && !engine.buffers.has(x.sample)) failedSamples.add(x.sample);
-  if (failed.length) toast(t('sample.loadFailedN', { n: failed.length }), 'warning');
+  if (notePackMissing(failed)) { /* announced once by notePackMissing */ }
+  else if (failed.length) toast(t('sample.loadFailedN', { n: failed.length }), 'warning');
   else if (loaded) toast(t('sample.loadedN', { n: loaded }), 'success');
   store.update((s) => ({ ...s })); // re-render waveforms with the decoded audio
 }

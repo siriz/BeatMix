@@ -149,6 +149,7 @@ export const ko = {
   'sample.missingFallback': '샘플 {n}개를 찾을 수 없어 합성음을 사용합니다',
   'sample.loadFailedN': '샘플 {n}개 로드 실패 — 해당 트랙은 합성음 사용',
   'sample.loadedN': '샘플 {n}개 로드',
+  'sample.packMissing': '샘플 팩이 없어 내장 합성음으로 재생합니다',
 
   // ---- 레이어
   'layer.barAria': '레이어',

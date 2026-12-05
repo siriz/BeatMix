@@ -15,6 +15,8 @@ node tools/analyze-audio.mjs <audio 파일>     # 샘플 수치 분석 (ffmpeg �
   - `node tools/i18n-check.cjs`(브라우저 불필요): 코드의 `t('…')` 키 ↔ 세 사전 키 집합·플레이스홀더 일치, 미사용 키. 문자열을 추가·바꾸면 반드시 실행.
   - 기능 check 스크립트는 `beatmix:locale=ko`와 `beatmix:panel=closed`(패널 접힌 상태에서 시작)를 세팅하고 돌아간다(선택자가 한국어 라벨). 패널 기본 도킹은 `-fx.cjs` 끝의 별도 컨텍스트가 검사한다. headless shell의 기본 언어는 OS(ko-KR)를 따르므로 영어 검사는 컨텍스트에 `locale: 'en-US'`를 명시한다.
   - 실행: `NODE_PATH=<playwright가 있는 node_modules> CHROME_EXE=<chromium 실행 파일> node tools/browser-check.cjs`. 이 PC: `npx playwright`(1.63)는 npx 캐시(`…/npm-cache/_npx/e41f203b7505f1fb/node_modules`)에만 있고 설치된 브라우저는 chromium 1228이라 `CHROME_EXE="…/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-win64/chrome-headless-shell.exe"`를 지정해야 한다.
+- **Windows 데스크톱 배포**: `node tools/make-desktop.cjs <version>` → `build/BeatMix-v<version>-windows-x64.zip`(Git 제외). github.com/siriz/tauri_webview 릴리스의 exe(WebView2 창 + 내장 웹서버, `html/` 폴더 제공)를 `BeatMix.exe`로 넣고 앱 파일을 `html/`에 복사한다(샘플 제외). 포트 8173 고정(= localStorage 출처, 바꾸면 사용자 저장 데이터가 비어 보인다). 셸은 URL 쿼리스트링·퍼센트 인코딩 경로를 처리하지 못하므로 앱 리소스 경로에 쓰지 않는다. 실기 검사는 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333`으로 exe를 띄우고 Playwright `connectOverCDP`로 붙는다. 릴리스는 태그 `v<version>` + zip 자산.
+- 샘플 팩(`drum-assets/`)이 하나도 없으면 정상 상태로 취급한다: 경고 대신 안내 토스트(`sample.packMissing`) 한 번, 전 트랙 합성음.
 - 변경 후 최소한 해당 영역의 check 스크립트와 `ux-audit`를 돌린다. 완료 기준(DoD)은 guide.md §6 끝부분.
 - **주의**: Git Bash heredoc(`cat <<'EOF'`)에 한글·특수문자가 들어가면 셸 파싱 오류가 난다 → 그런 파일은 Write/Edit 도구로 작성. `python`은 이 PC에 없다(perl/node 사용).
 
@@ -73,7 +75,7 @@ js/ui/tracks.js            트랙 추가 메뉴, 샘플 교체 메뉴, 파일 im
 js/ui/onboarding.js        코치마크 3단계(shouldOnboard/startOnboarding)
 js/ui/shortcuts.js         전역 단축키(SHORTCUTS 표, Esc 드로어, AI 단축키, 미리듣기 중 Undo 차단) + 도움말 다이얼로그
 js/ui/dialog.js, knob.js(log/bipolar), menu.js(header/disabled/dense/point anchor, Esc는 메뉴만 닫음), toast.js, icons.js(skipBack/globe 포함)
-tools/                     analyze-audio.mjs, audio-analysis.mjs, browser-check*.cjs(-i18n 포함), ux-audit.cjs, i18n-check.cjs, make-readme-assets.cjs(README용 스크린샷·데모 MP3 → docs/media/)
+tools/                     analyze-audio.mjs, audio-analysis.mjs, browser-check*.cjs(-i18n 포함), ux-audit.cjs, i18n-check.cjs, make-readme-assets.cjs(README용 스크린샷·데모 MP3 → docs/media/), make-desktop.cjs(Windows 배포 zip → build/)
 vendor/lamejs/             lame.min.js + LICENSE + NOTICE.txt
 drum-assets/               샘플 (sampleswap.org Pearl Real Kit, wood stick)
 .vscode/                   guide.md(스펙/로드맵), ux-review.md(점검 기록), references/

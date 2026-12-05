@@ -149,6 +149,7 @@ export const ja = {
   'sample.missingFallback': 'サンプル {n} 個が見つからないためシンセ音を使います',
   'sample.loadFailedN': 'サンプル {n} 個の読み込みに失敗 — 該当トラックはシンセ音を使用',
   'sample.loadedN': 'サンプル {n} 個を読み込みました',
+  'sample.packMissing': 'サンプルパックが入っていないため、内蔵シンセ音で再生します',
 
   // ---- レイヤー
   'layer.barAria': 'レイヤー',
